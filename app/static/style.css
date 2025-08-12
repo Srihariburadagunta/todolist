@@ -1,0 +1,189 @@
+/* Smooth gradient background */
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(to right top, #ff9a9e, #fad0c4, #fad0c4, #ffd1ff);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Main container */
+.container {
+    background: #fff;
+    max-width: 600px;
+    width: 100%;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    animation: fadeIn 0.7s ease-in-out;
+}
+
+/* Heading */
+h1 {
+    text-align: center;
+    color: #3f3d56;
+    margin-bottom: 25px;
+    font-size: 2rem;
+}
+
+/* Form */
+form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #ff6f91;
+}
+
+button {
+    background: #ff6f91;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: #ff527b;
+}
+
+/* Task list */
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+li {
+    background: #f8f9fa;
+    padding: 14px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+li:hover {
+    transform: translateY(-2px);
+}
+
+/* Completed task style */
+li.done {
+    background: #d4edda;
+    border-left: 6px solid #28a745;
+}
+
+/* Task info */
+.task-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.task-text {
+    font-size: 1.1rem;
+}
+
+small {
+    color: #666;
+}
+
+/* Action buttons */
+.task-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.btn {
+    font-size: 1rem;
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn.complete {
+    background: #28a745;
+    color: white;
+}
+
+.btn.complete:hover {
+    background: #218838;
+    transform: scale(1.1);
+}
+
+.btn.delete {
+    background: #dc3545;
+    color: white;
+}
+
+.btn.delete:hover {
+    background: #c82333;
+    transform: scale(1.1);
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {opacity: 0; transform: scale(0.95);}
+    to {opacity: 1; transform: scale(1);}
+}
+
+/* Fade-out animation for deleting */
+.fade-out {
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Bounce animation for completed tasks */
+.task-complete-animate {
+    animation: pulseSuccess 0.4s ease;
+}
+@keyframes pulseSuccess {
+    0% { background-color: #d4edda; transform: scale(1); }
+    50% { background-color: #c3e6cb; transform: scale(1.02); }
+    100% { background-color: #d4edda; transform: scale(1); }
+}
+
+/* Toast notification styles */
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: -300px;
+    background-color: #333;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 9999;
+}
+.toast.show {
+    right: 20px;
+    opacity: 1;
+}
+.toast.success {
+    background-color: #28a745;
+}
+.toast.error {
+    background-color: #dc3545;
+}
