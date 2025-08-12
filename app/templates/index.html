@@ -13,6 +13,16 @@
         <!-- Add Task Form -->
         <form action="{{ url_for('main.add') }}" method="post" autocomplete="off">
             <input type="text" name="task" placeholder="✏️ Enter a new task..." required />
+
+            <select name="category">
+                <option value="General">General</option>
+                <option value="Home">Home</option>
+                <option value="Work">Work</option>
+                <option value="Study">Study</option>
+            </select>
+
+            <input type="datetime-local" name="deadline" />
+
             <button type="submit">＋ Add Task</button>
         </form>
 
@@ -28,9 +38,13 @@
                                 📝 {{ todo.task }}
                             {% endif %}
                         </span>
+                        <small>Category: {{ todo.category }}</small><br/>
                         <small>Created: {{ todo.created_at.strftime('%d %b %Y %I:%M %p') }}</small>
+                        {% if todo.deadline %}
+                            <br/><small>Deadline: {{ todo.deadline.strftime('%d %b %Y %I:%M %p') }}</small>
+                        {% endif %}
                         {% if todo.done and todo.completed_at %}
-                            <small>Completed: {{ todo.completed_at.strftime('%d %b %Y %I:%M %p') }}</small>
+                            <br/><small>Completed: {{ todo.completed_at.strftime('%d %b %Y %I:%M %p') }}</small>
                         {% endif %}
                     </div>
 
@@ -38,11 +52,17 @@
                         {% if not todo.done %}
                             <a href="{{ url_for('main.complete', task_id=todo.id) }}" class="btn complete">✔</a>
                         {% endif %}
+                        <a href="{{ url_for('main.edit', task_id=todo.id) }}" class="btn edit">✏️</a>
                         <a href="{{ url_for('main.delete', task_id=todo.id) }}" class="btn delete">✖</a>
                     </div>
                 </li>
             {% endfor %}
         </ul>
+
+        <!-- Logout link -->
+        <div style="text-align:center; margin-top: 20px;">
+            <a href="{{ url_for('main.logout') }}" class="logout-link">Logout</a>
+        </div>
     </div>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>

@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
     const taskList = document.querySelector("ul");
 
-    // Function to show toast notifications
+    // Toast notification function
     function showToast(message, type = "default") {
         const toast = document.createElement("div");
         toast.className = `toast ${type}`;
@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }, 2000);
     }
 
-    // Confirm and fade-out animation for delete
+    // Confirm and fade-out for delete
     taskList.addEventListener("click", function (e) {
         if (e.target && e.target.classList.contains("delete")) {
             e.preventDefault();
